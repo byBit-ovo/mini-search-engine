@@ -1,10 +1,11 @@
 #pragma once
 #include "mutex.hpp"
 #include <fstream>
-#include <filesystem>
+#include <boost/filesystem.hpp>
 #include <time.h>
 #include <string>
 #include <cstring>
+#include <sstream>
 
 const std::string dftPath = "./log/";
 const std::string dftName = "log.txt";
@@ -21,7 +22,8 @@ std::string getTime()
         //          <<cur_time.tm_mon+1     <<'.'
         //          <<cur_time.tm_mday;
         // return ssbuffer.str();
-        snprintf(buffer, sizeof(buffer), "%d-%02d-%02d %02d:%02d:%02d", cur_time.tm_year + 1900, cur_time.tm_mon + 1,
+        snprintf(buffer, sizeof(buffer), "%d-%02d-%02d %02d:%02d:%02d", 
+                cur_time.tm_year + 1900, cur_time.tm_mon + 1,
                 cur_time.tm_mday, cur_time.tm_hour, cur_time.tm_min, cur_time.tm_sec);
         return buffer;
     }
@@ -51,19 +53,21 @@ private:
 class fileLog : public sync_base
 {
 public:
+    
     virtual ~fileLog() override {}
-    fileLog(const std::string &path = dftPath, const std::string &filename = dftName) : _path(path), _fileName(filename)
+    fileLog(const std::string &path = dftPath, const std::string &filename = dftName) 
+    : _path(path), _fileName(filename)
     {
         lockGuard guard(_lock); // 创建路径
-        if (std::filesystem::exists(_path))
+        if (boost::filesystem::exists(_path))
         {
             return;
         }
         try
         {
-            std::filesystem::create_directories(_path);
+            boost::filesystem::create_directories(_path);
         }
-        catch (std::filesystem::filesystem_error &e)
+        catch (boost::filesystem::filesystem_error &e)
         {
             std::cerr << e.what() << std::endl;
         }
@@ -121,7 +125,8 @@ public:
         _line(line),_loger(loger)
         {
             std::stringstream ssbuffer;
-            ssbuffer << '[' << _time <<  "] " << '[' << toLevel[(int)level] << "] [" << _file_name << "] [" << _line << "] - ";
+            ssbuffer << '[' << _time <<  "] " << '[' << toLevel[(int)level] << "] [" 
+            << _file_name << "] [" << _line << "] - ";
             _info = ssbuffer.str();
         }
         template <typename T>

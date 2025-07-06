@@ -1,7 +1,18 @@
-#include <ifstream>
+#include <fstream>
 
 class Util
 {
-
+    public:
+    static bool ReadFile(const std::string& file,std::string* out)
+    {
+        std::ifstream ifs(file);
+        if(!ifs.is_open()){
+            return false;
+        }
+        std::ostringstream oss;
+        oss << ifs.rdbuf(); // 读取整个文件内容到字符串流
+        *out = oss.str();
+        return true;
+    }
 };
 
