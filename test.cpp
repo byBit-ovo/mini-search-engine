@@ -25,6 +25,7 @@ bool searchHtml(const std::string& src,std::vector<std::string>* fileList)
     return true;
 
 }
+
 int main()
 {
     std::vector<std::string> fileList;
@@ -33,6 +34,6 @@ int main()
             std::cout<<s<<std::endl;
         }
     }
-    std::cout<<fileList.size()<<std::endl;
+
     return 0;
 }
