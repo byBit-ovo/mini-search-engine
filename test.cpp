@@ -4,7 +4,7 @@
 #include "log.hpp"
 #include "Util.hpp"
 const std::string Hpath = "asset/input";
-
+const std::string purePath = "asset/pure/";
 typedef struct Doc{
     std::string _title;
     std::string _body;
@@ -71,11 +71,31 @@ bool parseHtml(const std::vector<std::string>& files,std::vector<Doc>* docs)
         }
         discardLable(content,&doc._body);
         extractUrl(file,&doc._url);
-        docs->emplace_back(doc);
+        // docs->emplace_back(doc);
+        //移动构造避免拷贝
+        docs->push_back(std::move(doc));
     }
 
     return true;
 }
+
+bool WritePure(const std::vector<Doc> docs,const std::string& pureFile){
+    std::string src;
+#define SEP "\3"
+#define DEL "\n"
+    int num = 0;
+    for(const auto& d:docs)
+    {
+        if(num==3){
+            break;
+        }
+        ++num;
+        src += d._title + SEP + d._body + SEP + d._url + DEL;
+
+    }
+    return Util::WriteFile(src,pureFile);
+}
+
 bool searchHtml(const std::string& src,std::vector<std::string>* fileList)
 {
     namespace fs = boost::filesystem;
@@ -104,12 +124,18 @@ int main()
         return 1;
     }
     std::vector<Doc> docs;
-    parseHtml(fileList,&docs);
-    for(int i =0;i<2;++i)
-    {
-        std::cout<<docs[i]._title<<std::endl;
-        std::cout<<docs[i]._body<<std::endl;
-        std::cout<<docs[i]._url<<std::endl;
+    parseHtml(fileList,&docs); 
+    if(!WritePure(docs,purePath+"pure.txt")){
+        std::cout<<"WritePure fail"<<std::endl;
     }
+    // std::vector<Doc> docs;
+    // Doc doc1;
+    // doc1._body = "h";
+    // doc1._url = "h";
+    // doc1._title = "h";
+    // docs.push_back(std::move(doc1));
+    // std::cout<<doc1._body<<std::endl;
+    // std::cout<<doc1._url<<std::endl;
+    // std::cout<<doc1._title<<std::endl;
     return 0;
 }

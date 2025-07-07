@@ -12,6 +12,22 @@ class Util
         std::ostringstream oss;
         oss << ifs.rdbuf(); // 读取整个文件内容到字符串流
         *out = oss.str();
+        ifs.close();
+        return true;
+    }
+    static bool WriteFile(const std::string& src,const std::string& file)
+    {
+        std::ofstream ofs(file,std::ios::out | std::ios::trunc | std::ios::binary);
+        if(!ofs.is_open()){
+            LOG(logLevel::ERROR)<<"Open file error";
+            return false;
+        }
+        ofs<<src;
+        if (ofs.fail()) {
+            LOG(logLevel::ERROR)<<"Write into "<<file<<"error";
+            return false;
+        }
+        ofs.close();
         return true;
     }
 };
