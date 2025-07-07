@@ -3,13 +3,14 @@
 #include <boost/filesystem.hpp>
 #include "log.hpp"
 #include "Util.hpp"
-const std::string Hpath = "./asset/input";
+const std::string Hpath = "asset/input";
 
-struct Doc{
+typedef struct Doc{
     std::string _title;
     std::string _body;
     std::string _url;
-};
+}Doc;
+
 bool extractTitle(const std::string& content,std::string* title){
     std::string lableStart = "<title>",lableEnd = "</title>";
     int start = content.find(lableStart);
@@ -18,20 +19,59 @@ bool extractTitle(const std::string& content,std::string* title){
         return false;
     }
     //<title>ovo</title>
-    *title = content.substr(start+lableStart.size(),end-start-lableStart.size());
+    start += lableStart.size();
+    if(start > end){
+        return false;
+    }
+    *title = content.substr(start,end-start);
     return true;
 }
-void extractBody(const std::string& file);
-void extractUrl();
+
+void discardLable(const std::string& content,std::string* body){
+    typedef enum Status{
+        LABLE,
+        CONTENT
+    }Status;
+    Status sta = LABLE;
+    for(auto c:content){
+        switch (sta)
+        {
+        case LABLE:
+            if(c=='>'){
+                sta = CONTENT;
+            }
+            break;
+        case CONTENT:
+            if(c=='<'){
+                sta = LABLE;
+                break;
+            }
+            if(c=='\n'){
+                c=' ';
+            }
+            *body+=c;
+        }
+    }
+}
+
+void extractUrl(const std::string& filePath,std::string* url)
+{
+    static std::string official = "https://www.boost.org/doc/libs/latest/doc/html"; 
+    *url = official+ filePath.substr(Hpath.size());
+}
+
 bool parseHtml(const std::vector<std::string>& files,std::vector<Doc>* docs)
 {
     for(const auto& file:files){
+        Doc doc;
         std::string content;
         Util::ReadFile(file,&content);
-        std::string title;
-        if(extractTitle(content,&title)){
-            std::cout<<title<<std::endl;
+        if(!extractTitle(content,&doc._title)){
+            continue;
         }
+        discardLable(content,&doc._body);
+        extractUrl(file,&doc._url);
+        docs->emplace_back(doc);
     }
 
     return true;
@@ -65,5 +105,11 @@ int main()
     }
     std::vector<Doc> docs;
     parseHtml(fileList,&docs);
+    for(int i =0;i<2;++i)
+    {
+        std::cout<<docs[i]._title<<std::endl;
+        std::cout<<docs[i]._body<<std::endl;
+        std::cout<<docs[i]._url<<std::endl;
+    }
     return 0;
 }
