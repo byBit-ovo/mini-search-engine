@@ -83,15 +83,9 @@ bool WritePure(const std::vector<Doc> docs,const std::string& pureFile){
     std::string src;
 #define SEP "\3"
 #define DEL "\n"
-    int num = 0;
     for(const auto& d:docs)
     {
-        if(num==3){
-            break;
-        }
-        ++num;
         src += d._title + SEP + d._body + SEP + d._url + DEL;
-
     }
     return Util::WriteFile(src,pureFile);
 }
