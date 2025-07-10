@@ -113,15 +113,26 @@ bool searchHtml(const std::string& src,std::vector<std::string>* fileList)
 
 int main()
 {
-    std::vector<std::string> fileList;
-    if(!searchHtml(Hpath,&fileList)){
-        return 1;
+    std::string s = "hello,,,bybit,nice,!,  8";
+    std::vector<std::string> vec;
+    Util::Split(s,",",&vec);
+    for(auto& s:vec){
+        std::cout<<s<<std::endl;
     }
-    std::vector<Doc> docs;
-    parseHtml(fileList,&docs); 
-    if(!WritePure(docs,purePath+"pure.txt")){
-        std::cout<<"WritePure fail"<<std::endl;
-    }
+
+
+
+
+
+    // std::vector<std::string> fileList;
+    // if(!searchHtml(Hpath,&fileList)){
+    //     return 1;
+    // }
+    // std::vector<Doc> docs;
+    // parseHtml(fileList,&docs); 
+    // if(!WritePure(docs,purePath+"pure.txt")){
+    //     std::cout<<"WritePure fail"<<std::endl;
+    // }
     // std::vector<Doc> docs;
     // Doc doc1;
     // doc1._body = "h";

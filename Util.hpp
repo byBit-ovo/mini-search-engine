@@ -1,4 +1,6 @@
+#pragma once
 #include <fstream>
+
 
 class Util
 {
@@ -30,5 +32,26 @@ class Util
         ofs.close();
         return true;
     }
+    static void Split(const std::string src,const std::string& sep,std::vector<std::string>* vec)
+    {
+        int start = 0;
+        while(start < src.size())
+        {
+            //888,,,d
+            int end = src.find(sep,start);
+            if(end==std::string::npos)
+            {
+                vec->push_back(std::move(src.substr(start)));
+                break;
+            }
+            if(end!=start){
+                vec->push_back(std::move(src.substr(start,end-start))); 
+            }
+            start = end+1;
+        }
+    }
+
+
+
 };
 
