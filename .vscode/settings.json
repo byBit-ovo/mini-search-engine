@@ -48,5 +48,6 @@
         "complex": "cpp",
         "sstream": "cpp",
         "algorithm": "cpp"
-    }
+    },
+    "cmake.sourceDirectory": "/Users/Zhuanz/Downloads/Code/gitee/search_engine/splitLib"
 }

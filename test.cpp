@@ -7,11 +7,11 @@
 
 const std::string Hpath = "asset/input";
 const std::string purePath = "asset/pure/";
-typedef struct Doc{
-    std::string _title;
-    std::string _body;
-    std::string _url;
-}Doc;
+// typedef struct Doc{
+//     std::string _title;
+//     std::string _body;
+//     std::string _url;
+// }Doc;
 
 bool extractTitle(const std::string& content,std::string* title){
     std::string lableStart = "<title>",lableEnd = "</title>";
@@ -115,24 +115,6 @@ bool searchHtml(const std::string& src,std::vector<std::string>* fileList)
 
 int main()
 {
-    // std::string s = "hello,,,bybit,nice,!,  8";
-    // std::vector<std::string> vec;
-    // Util::Split(s,",",&vec);
-    // for(auto& s:vec){
-    //     std::cout<<s<<std::endl;
-    // }
-    std::string str ="你写得越具体，问得就越专业。写“数据处理”，就可能问你 pandas；写“爬虫”，就会问你 headers / 反爬机制";
-    std::vector<std::string> v;
-    // jieba->CutStringHelper(str,&v);
-    JiebaUtil::CutString(str,&v);
-    for(auto &e: v){
-        std::cout<<e<<std::endl;
-    }
-    std::vector<int> vec = {1,2};
-    vec.back() = 3;
-    std::cout<<vec.back()<<std::endl;
-
-
 
     // std::vector<std::string> fileList;
     // if(!searchHtml(Hpath,&fileList)){
@@ -143,14 +125,14 @@ int main()
     // if(!WritePure(docs,purePath+"pure.txt")){
     //     std::cout<<"WritePure fail"<<std::endl;
     // }
-    // std::vector<Doc> docs;
-    // Doc doc1;
-    // doc1._body = "h";
-    // doc1._url = "h";
-    // doc1._title = "h";
-    // docs.push_back(std::move(doc1));
-    // std::cout<<doc1._body<<std::endl;
-    // std::cout<<doc1._url<<std::endl;
-    // std::cout<<doc1._title<<std::endl;
+    std::string s = "jHUiolHL:LEHLHo";
+    boost::to_lower(s);
+    std::cout<<s<<std::endl;
+    std::vector<int> a = {1,2,3};
+    std::vector<int> b = {1,2,3};
+    a.insert(a.end(),b.begin(),b.end());
+    for(auto i : a){
+        std::cout<<i<<std::endl;
+    }
     return 0;
 }

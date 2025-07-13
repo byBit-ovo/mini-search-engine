@@ -5,29 +5,36 @@
 #include <string>
 #include "Util.hpp"
 #include "mutex.hpp"
+#include <boost/algorithm/string.hpp>
+
+typedef struct Doc{
+    std::string _title;
+    std::string _body;
+    std::string _url;
+    uint64_t _id;
+    Doc(const std::string& title,const std::string& body,const std::string& url):
+    _title(title),_body(body),_url(url){}
+    Doc(){}
+}Doc;
+
+typedef struct InvertedDoc{
+    uint64_t _id;
+    std::string _word;
+    int _weight;
+    InvertedDoc(uint64_t id,const std::string &word,int weight):
+    _id(id),_word(word),_weight(weight){}
+}InvertedDoc;
+
 class Index
 {
-    typedef struct Doc{
-        std::string _title;
-        std::string _body;
-        std::string _url;
-        uint64_t _id;
-        Doc(const std::string& title,const std::string& body,const std::string& url):
-        _title(title),_body(body),_url(url){}
-    }Doc;
-
-    typedef struct InvertedDoc{
-        uint64_t _id;
-        std::string _word;
-        int _weight;
-        InvertedDoc(uint64_t id,const std::string &word,int weight):
-        _id(id),_word(word),_weight(weight){}
-    }InvertedDoc;
-
     private:
         Index(){}
         Index(const Index&)=delete;
         Index& operator=(const Index&)=delete;
+        std::vector<Doc> _forwardIndex;
+        std::unordered_map<std::string,std::vector<InvertedDoc>> _invertedIndex;
+        static Index* instance;
+    public:
         static Index* get(){
             static mutex lock;
             if(instance==nullptr)
@@ -39,10 +46,6 @@ class Index
             }
             return instance;
         }
-        std::vector<Doc> _forwardIndex;
-        std::unordered_map<std::string,std::vector<InvertedDoc>> _invertedIndex;
-        static Index* instance;
-    public:
         Doc* GetDoc(uint64_t id){
             if(id>=_forwardIndex.size()){
                 return nullptr;
@@ -82,7 +85,7 @@ class Index
         {
             doc._id = _forwardIndex.size();
             _forwardIndex.push_back(std::move(doc));
-         
+
             return _forwardIndex.back();
         }
         void BuildInvertIndex(const Doc& doc)
@@ -92,10 +95,12 @@ class Index
             JiebaUtil::CutString(doc._body,&bodies);
             //建立关键词到文档id的映射
             std::unordered_map<std::string,int> weight;
-            for(const auto& s:titles){
+            for(auto& s:titles){
+                boost::to_lower(s);
                 weight[s]+=5;
             }
-            for(const auto& s:bodies){
+            for(auto& s:bodies){
+                boost::to_lower(s);
                 ++weight[s];
             }
 
