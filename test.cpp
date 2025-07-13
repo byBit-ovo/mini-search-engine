@@ -3,6 +3,8 @@
 #include <boost/filesystem.hpp>
 #include "log.hpp"
 #include "Util.hpp"
+#include "index.hpp"
+
 const std::string Hpath = "asset/input";
 const std::string purePath = "asset/pure/";
 typedef struct Doc{
@@ -113,14 +115,22 @@ bool searchHtml(const std::string& src,std::vector<std::string>* fileList)
 
 int main()
 {
-    std::string s = "hello,,,bybit,nice,!,  8";
-    std::vector<std::string> vec;
-    Util::Split(s,",",&vec);
-    for(auto& s:vec){
-        std::cout<<s<<std::endl;
+    // std::string s = "hello,,,bybit,nice,!,  8";
+    // std::vector<std::string> vec;
+    // Util::Split(s,",",&vec);
+    // for(auto& s:vec){
+    //     std::cout<<s<<std::endl;
+    // }
+    std::string str ="你写得越具体，问得就越专业。写“数据处理”，就可能问你 pandas；写“爬虫”，就会问你 headers / 反爬机制";
+    std::vector<std::string> v;
+    // jieba->CutStringHelper(str,&v);
+    JiebaUtil::CutString(str,&v);
+    for(auto &e: v){
+        std::cout<<e<<std::endl;
     }
-
-
+    std::vector<int> vec = {1,2};
+    vec.back() = 3;
+    std::cout<<vec.back()<<std::endl;
 
 
 
