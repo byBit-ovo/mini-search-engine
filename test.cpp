@@ -2,16 +2,11 @@
 #include <string>
 #include <boost/filesystem.hpp>
 #include "log.hpp"
-#include "Util.hpp"
 #include "index.hpp"
+// #include "searcher.hpp"
 
 const std::string Hpath = "asset/input";
 const std::string purePath = "asset/pure/";
-// typedef struct Doc{
-//     std::string _title;
-//     std::string _body;
-//     std::string _url;
-// }Doc;
 
 bool extractTitle(const std::string& content,std::string* title){
     std::string lableStart = "<title>",lableEnd = "</title>";
@@ -116,23 +111,39 @@ bool searchHtml(const std::string& src,std::vector<std::string>* fileList)
 int main()
 {
 
-    // std::vector<std::string> fileList;
-    // if(!searchHtml(Hpath,&fileList)){
-    //     return 1;
-    // }
-    // std::vector<Doc> docs;
-    // parseHtml(fileList,&docs); 
-    // if(!WritePure(docs,purePath+"pure.txt")){
-    //     std::cout<<"WritePure fail"<<std::endl;
-    // }
-    std::string s = "jHUiolHL:LEHLHo";
-    boost::to_lower(s);
-    std::cout<<s<<std::endl;
-    std::vector<int> a = {1,2,3};
-    std::vector<int> b = {1,2,3};
-    a.insert(a.end(),b.begin(),b.end());
-    for(auto i : a){
-        std::cout<<i<<std::endl;
+    std::vector<std::string> fileList;
+    if(!searchHtml(Hpath,&fileList)){
+        return 1;
     }
+    std::vector<Doc> docs;
+    parseHtml(fileList,&docs); 
+    if(!WritePure(docs,purePath+"pure.txt")){
+        std::cout<<"WritePure fail"<<std::endl;
+    }
+    // std::string s = "jHUiolHL:LEHLHo";
+    // boost::to_lower(s);
+    // std::cout<<s<<std::endl;
+    // std::vector<int> a = {1,2,3};
+    // std::vector<int> b = {1,2,3};
+    // a.insert(a.end(),b.begin(),b.end());
+    // for(auto i : a){
+    //     std::cout<<i<<std::endl;
+    // }
+
+    // Json::Value root;
+    // Json::Value test1;
+    // Json::Value test2;
+    // test1["thirsty"] = "drink";
+    // test1["hungry"]  = "eat";
+    // test1["tired"]  = "sleep";
+    // test2["hungry"] = "eat";
+    // test2["uuoo"] = "happy";
+    // // Json::StyledWriter writer;
+    // Json::FastWriter writer;
+    // root.append(test1);
+    // root.append(test2);
+    // std::string s = writer.write(root);
+    // std::cout<<s<<std::endl;
+
     return 0;
 }

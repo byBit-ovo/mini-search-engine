@@ -68,6 +68,7 @@ class Index
             if(!ifs.is_open()){
                 return false;
             }
+            int count = 0;
             while(std::getline(ifs,line))
             {
                 std::vector<std::string> elements;
@@ -77,7 +78,12 @@ class Index
                 }
                 Doc doc(elements[0],elements[1],elements[2]);
                 BuildInvertIndex(BuildForwardIndex(doc));
+                ++count;
+                if(count %50 ==0){
+                    LOG(logLevel::INFO)<<"正在建立索引- " <<count;
+                }
             }
+            LOG(logLevel::INFO)<<"索引建立成功...";
             return false;
         }
     private:
