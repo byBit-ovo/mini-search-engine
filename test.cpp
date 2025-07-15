@@ -110,16 +110,29 @@ bool searchHtml(const std::string& src,std::vector<std::string>* fileList)
 
 int main()
 {
-
-    std::vector<std::string> fileList;
-    if(!searchHtml(Hpath,&fileList)){
-        return 1;
+    std::string words = "I love walking with you on the street";
+    std::vector<std::string> v;
+    JiebaUtil::CutString(words,&v);
+    for(auto& e : v)  
+    {
+        std::cout<<e<<std::endl;
     }
-    std::vector<Doc> docs;
-    parseHtml(fileList,&docs); 
-    if(!WritePure(docs,purePath+"pure.txt")){
-        std::cout<<"WritePure fail"<<std::endl;
-    }
+//     std::string s = "heloo";
+//     auto iter1 = s.begin();
+//     auto iter2 = s.end();
+//     std::cout<<iter2-iter1<<std::endl;
+//     if(iter2 - 10 < iter1){
+//         std::cout<<"Yesoo"<<std::endl;
+//     }
+    // std::vector<std::string> fileList;
+    // if(!searchHtml(Hpath,&fileList)){
+    //     return 1;
+    // }
+    // std::vector<Doc> docs;
+    // parseHtml(fileList,&docs); 
+    // if(!WritePure(docs,purePath+"pure.txt")){
+    //     std::cout<<"WritePure fail"<<std::endl;
+    // }
     // std::string s = "jHUiolHL:LEHLHo";
     // boost::to_lower(s);
     // std::cout<<s<<std::endl;

@@ -24,9 +24,11 @@ class Searcher{
                 return tolower(a) == tolower(b);
             });
             if(iter == body.end()){
-                
+                return "Null";
             }
-            std::string summary = body.substr(start,end - start + 1);    
+            auto start = iter - 50 < body.begin()?body.begin():iter - 50;
+            auto end = iter + 100 > body.end()?body.end():iter + 50;
+            std::string summary(start,end); 
             return std::move(summary);
         }
         void search(const std::string& query,std::string* respon){
